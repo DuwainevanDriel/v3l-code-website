@@ -4,15 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { HERO_ART_LABEL } from "@/components/home/hero-poster";
+import { buildBeam, buildShip } from "@/components/home/lighthouse/builders";
 import {
-  buildBeam,
-  buildIsland,
-  buildLighthouse,
-  buildShip,
+  buildBirds,
+  buildHills,
+  buildOcean,
   buildSky,
   buildStars,
-  seeded,
-} from "@/components/home/lighthouse/builders";
+} from "@/components/home/lighthouse/environment";
+import { seeded } from "@/components/home/lighthouse/geometry";
+import { TOWER_AT, buildIsland } from "@/components/home/lighthouse/island";
+import {
+  buildHouse,
+  buildLighthouse,
+} from "@/components/home/lighthouse/structures";
 import { PALETTES, mix } from "@/components/home/lighthouse/palette";
 import { MIN_MEDIAN_FPS, medianFps, type HeroTier } from "@/lib/hero-3d";
 import { readTheme, type Theme } from "@/lib/theme";
@@ -72,7 +77,9 @@ export default function LighthouseStage({
       stencil: false,
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, full ? 1.5 : 1));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.shadowMap.enabled = full;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.appendChild(renderer.domElement);
     const canvas = renderer.domElement;
     canvas.style.display = "block";
@@ -83,7 +90,7 @@ export default function LighthouseStage({
     const fog = new THREE.FogExp2(0xffffff, 0.01);
     scene.fog = fog;
     const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 1200);
-    camera.position.set(22, 13, 26);
+    camera.position.set(18.5, 9, 22.5);
 
     // Scrolling must keep scrolling the page: wheel only zooms with Ctrl / ⌘ held.
     const gateZoom = (event: WheelEvent) => {
@@ -91,7 +98,7 @@ export default function LighthouseStage({
     };
     canvas.addEventListener("wheel", gateZoom, { capture: true });
     const controls = new OrbitControls(camera, canvas);
-    controls.target.set(0, 8, 0);
+    controls.target.set(0, 6.6, 0);
     controls.enableDamping = true;
     controls.enablePan = false;
     controls.enableZoom = false;
@@ -103,50 +110,40 @@ export default function LighthouseStage({
 
     const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x4a4a40, 1);
     const sun = new THREE.DirectionalLight(0xffffff, 2);
-    sun.position.set(-30, 25, 18);
-    scene.add(hemi, sun);
+    sun.position.set(-26, 24, 20);
+    if (full) {
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      const box = sun.shadow.camera;
+      box.left = -14;
+      box.right = 14;
+      box.top = 16;
+      box.bottom = -10;
+      box.near = 5;
+      box.far = 90;
+      sun.shadow.bias = -0.0006;
+      sun.shadow.normalBias = 0.03;
+    }
+    scene.add(hemi, sun, sun.target);
 
     const sky = buildSky();
     scene.add(sky.mesh);
     const stars = buildStars();
     scene.add(stars);
 
-    const segments = full ? 80 : 48;
-    const oceanGeo = new THREE.PlaneGeometry(400, 400, segments, segments);
-    oceanGeo.rotateX(-Math.PI / 2);
-    const positions = oceanGeo.attributes.position as THREE.BufferAttribute;
-    const base = Float32Array.from(positions.array as Float32Array);
-    const oceanMat = new THREE.MeshStandardMaterial({
-      color: 0x3d7f98,
-      roughness: 0.35,
-      metalness: 0.1,
-      flatShading: true,
-    });
-    const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-    ocean.position.y = -0.2;
-    scene.add(ocean);
-
-    const hillMat = new THREE.MeshBasicMaterial({ color: 0x8e8a9e });
-    (
-      [
-        [-120, -160, 40, 14],
-        [150, -120, 55, 12],
-        [10, -230, 70, 10],
-      ] as const
-    ).forEach(([x, z, w, h]) => {
-      const hill = new THREE.Mesh(
-        new THREE.SphereGeometry(w, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-        hillMat,
-      );
-      hill.scale.set(2, h / w, 1);
-      hill.position.set(x, -1, z);
-      scene.add(hill);
-    });
+    const ocean = buildOcean(full ? 220 : 120);
+    scene.add(ocean.mesh);
+    const hills = buildHills();
+    scene.add(hills.group);
+    const birds = buildBirds();
+    scene.add(birds.group);
 
     scene.add(buildIsland());
     const windowMat = new THREE.MeshStandardMaterial({
-      color: 0x6b7b86,
-      emissive: 0xffc46b,
+      color: 0x55636e,
+      roughness: 0.25,
+      metalness: 0.2,
+      emissive: 0xffbe62,
       emissiveIntensity: 0,
     });
     const lampMat = new THREE.MeshStandardMaterial({
@@ -155,11 +152,11 @@ export default function LighthouseStage({
       emissiveIntensity: 1,
     });
     const { group: lighthouse, lampY } = buildLighthouse(windowMat, lampMat);
-    scene.add(lighthouse);
+    scene.add(lighthouse, buildHouse(windowMat));
 
-    const beam = buildBeam(lampY);
+    const beam = buildBeam(lampY, TOWER_AT.x, TOWER_AT.z);
     const lampLight = new THREE.PointLight(0xffe2a0, 0, 40, 1.5);
-    lampLight.position.set(0, lampY, 0);
+    lampLight.position.set(TOWER_AT.x, lampY, TOWER_AT.z);
     scene.add(beam.pivot, lampLight);
 
     const rand = seeded(31);
@@ -206,10 +203,29 @@ export default function LighthouseStage({
       const n = PALETTES.night;
       const lerp = (a: number, b: number) =>
         colorA.set(a).lerp(colorB.set(b), k);
-      sky.uniforms.top.value.copy(lerp(d.skyTop, n.skyTop));
-      sky.uniforms.bottom.value.copy(lerp(d.skyBottom, n.skyBottom));
-      sky.uniforms.glow.value = mix(d.glow, n.glow, k);
-      sky.uniforms.moon.value = k;
+      const su = sky.uniforms;
+      su.top.value.copy(lerp(d.skyTop, n.skyTop));
+      su.bottom.value.copy(lerp(d.skyBottom, n.skyBottom));
+      su.horizon.value.copy(lerp(d.horizon, n.horizon));
+      su.sunGlow.value.copy(lerp(d.sunGlow, n.sunGlow));
+      su.cloudLight.value.copy(lerp(d.cloudLight, n.cloudLight));
+      su.cloudShade.value.copy(lerp(d.cloudShade, n.cloudShade));
+      su.cloudAmount.value = mix(d.cloudAmount, n.cloudAmount, k);
+      su.glow.value = mix(d.glow, n.glow, k);
+      su.moon.value = k;
+      const ou = ocean.uniforms;
+      ou.deep.value.copy(lerp(d.waterDeep, n.waterDeep));
+      ou.shallow.value.copy(lerp(d.waterShallow, n.waterShallow));
+      ou.skyLow.value.copy(lerp(d.horizon, n.horizon));
+      ou.skyHigh.value.copy(lerp(d.skyTop, n.skyTop));
+      ou.sunColor.value.copy(lerp(d.sunGlow, n.sun));
+      ou.sparkle.value = mix(d.sparkle, n.sparkle, k);
+      ou.foam.value.copy(lerp(d.foam, n.foam));
+      ou.beamStrength.value = mix(d.beamOnWater, n.beamOnWater, k);
+      hills.near.color.copy(lerp(d.hillsNear, n.hillsNear));
+      hills.far.color.copy(lerp(d.hillsFar, n.hillsFar));
+      birds.material.opacity = mix(d.birds, n.birds, k);
+      birds.group.visible = birds.material.opacity > 0.02;
       fog.color.copy(lerp(d.fog, n.fog));
       fog.density = mix(d.fogDensity, n.fogDensity, k);
       hemi.color.copy(lerp(d.hemiSky, n.hemiSky));
@@ -217,11 +233,9 @@ export default function LighthouseStage({
       hemi.intensity = mix(d.hemiIntensity, n.hemiIntensity, k);
       sun.color.copy(lerp(d.sun, n.sun));
       sun.intensity = mix(d.sunIntensity, n.sunIntensity, k);
-      oceanMat.color.copy(lerp(d.water, n.water));
-      hillMat.color.copy(lerp(d.hills, n.hills));
       lampMat.emissiveIntensity = mix(d.lamp, n.lamp, k);
-      lampLight.intensity = mix(d.lamp, n.lamp, k) * 40;
-      beam.spot.intensity = mix(60, 900, k);
+      lampLight.intensity = mix(d.lamp, n.lamp, k) * 6;
+      beam.spot.intensity = mix(40, 350, k);
       beam.material.uniforms.strength.value = mix(d.beam, n.beam, k);
       windowMat.emissiveIntensity = mix(d.windows, n.windows, k);
       (stars.material as THREE.PointsMaterial).opacity = Math.max(
@@ -306,24 +320,16 @@ export default function LighthouseStage({
       }
 
       if (!reduced) {
-        for (let i = 0; i < positions.count; i++) {
-          const x = base[i * 3];
-          const z = base[i * 3 + 2];
-          positions.setY(
-            i,
-            Math.sin(x * 0.12 + t * 0.9) * 0.28 +
-              Math.cos(z * 0.16 + t * 0.7) * 0.22 +
-              Math.sin((x + z) * 0.35 + t * 1.6) * 0.07,
-          );
-        }
-        positions.needsUpdate = true;
-        oceanGeo.computeVertexNormals();
+        ocean.uniforms.time.value = t;
+        sky.uniforms.time.value = t;
+        birds.update(t);
       }
 
       boost = Math.max(0, boost - dt);
       sweep +=
         dt * (BASE_SWEEP + (boost > 0 ? BOOST_SWEEP : 0)) * (reduced ? 0.4 : 1);
       beam.pivot.rotation.y = sweep;
+      ocean.uniforms.beamAngle.value = sweep;
 
       for (const ship of ships) {
         ship.angle += ship.speed * dt * 8;
@@ -332,7 +338,9 @@ export default function LighthouseStage({
           -0.1 + Math.sin(t * 1.3 + ship.radius) * 0.12,
           Math.sin(ship.angle) * ship.radius,
         );
-        ship.mesh.rotation.y = -ship.angle + (ship.speed > 0 ? 0 : Math.PI);
+        // Bow (+x) along the direction of travel.
+        ship.mesh.rotation.y =
+          -ship.angle - Math.PI / 2 + (ship.speed > 0 ? 0 : Math.PI);
         ship.mesh.rotation.z = Math.sin(t * 1.1 + ship.radius) * 0.05;
         const bearing = Math.atan2(-ship.mesh.position.z, ship.mesh.position.x);
         const wrapped = (((bearing - sweep) % Math.PI) + Math.PI) % Math.PI;
@@ -344,7 +352,7 @@ export default function LighthouseStage({
           setScore(guidedTotal);
         }
         if (!lit && diff > 0.4) ship.guided = false;
-        ship.lamp.scale.setScalar(lit ? 2.5 : 1);
+        ship.lamp.scale.setScalar(lit ? 2.2 : 1);
       }
 
       controls.update();

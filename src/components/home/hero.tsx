@@ -74,6 +74,11 @@ export function Hero() {
         </div>
         <div className="lg:absolute lg:inset-0">
           <HeroScene />
+          {/* Keeps the headline readable over the brighter parts of the sea and sky. */}
+          <div
+            aria-hidden
+            className="from-bg/85 via-bg/45 pointer-events-none absolute inset-y-0 left-0 hidden w-3/5 bg-linear-to-r to-transparent lg:block"
+          />
         </div>
       </div>
     </section>
