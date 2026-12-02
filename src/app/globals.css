@@ -20,24 +20,62 @@
   --radius-lg: 20px;
 }
 
-:root {
-  --bg: #0b0d12;
-  --surface: #12151c;
-  --surface-2: #1a1e28;
-  --border: #232834;
-  --text: #f4f6fa;
-  --text-muted: #a6aebf;
-  --accent: #c6ff3d;
-  --on-accent: #0b0d12;
-  --accent-2: #7c5cff;
+:root,
+html[data-theme="night"] {
+  --bg: #0a1424;
+  --surface: #101e33;
+  --surface-2: #172a45;
+  --border: #223654;
+  --text: #f3ecdc;
+  --text-muted: #a9b6cb;
+  --accent: #ffc857;
+  --on-accent: #0a1424;
+  --accent-2: #5fa8c9;
   --success: #3ddc97;
-  --danger: #ff6b6b;
-  --focus: #c6ff3d;
+  --danger: #ff7b7b;
+  --focus: #ffc857;
+  --sky-top: #050b17;
+  --sky-bottom: #1b2b45;
+  --sea-top: #12233a;
+  --sea-bottom: #0a1424;
+  --stars: 1;
+  --glow-1: #5fa8c955;
+  --glow-2: #ffc85722;
+  --beam: #ffe9a866;
+  --tower-a: #efe6d2;
+  --tower-b: #b5412f;
+}
+
+html[data-theme="day"] {
+  --bg: #f4ead9;
+  --surface: #fbf5ea;
+  --surface-2: #efe2cc;
+  --border: #dccdb3;
+  --text: #1f2a3a;
+  --text-muted: #4f5d74;
+  --accent: #b5412f;
+  --on-accent: #fff7ea;
+  --accent-2: #2f6f8a;
+  --success: #1f8a5b;
+  --danger: #c0392b;
+  --focus: #b5412f;
+  --sky-top: #9dbbd3;
+  --sky-bottom: #f3d9bd;
+  --sea-top: #d6e0de;
+  --sea-bottom: #bcd3d6;
+  --stars: 0;
+  --glow-1: #2f6f8a33;
+  --glow-2: #b5412f1f;
+  --beam: #fff1c499;
 }
 
 html {
   color-scheme: dark;
   scroll-padding-top: 88px;
+}
+
+html[data-theme="day"] {
+  color-scheme: light;
 }
 
 body {
@@ -84,15 +122,15 @@ body {
 
 .hero-glow {
   background:
-    radial-gradient(60% 50% at 70% 0%, #7c5cff55, transparent),
-    radial-gradient(40% 40% at 20% 10%, #c6ff3d22, transparent);
+    radial-gradient(60% 50% at 70% 0%, var(--glow-1), transparent),
+    radial-gradient(40% 40% at 20% 10%, var(--glow-2), transparent);
 }
 
 .card-spotlight {
   background:
     radial-gradient(
       320px circle at var(--mx, 50%) var(--my, 50%),
-      #7c5cff33,
+      var(--glow-1),
       transparent 70%
     ),
     var(--surface);
@@ -137,4 +175,89 @@ html.lenis body {
 }
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
+}
+
+/* Lighthouse backdrop shared by every page: sky, sea, night stars and a small sweeping lighthouse. */
+.sea-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    var(--sky-top) 0%,
+    var(--sky-bottom) 55%,
+    var(--sea-top) 55%,
+    var(--sea-bottom) 100%
+  );
+}
+.sea-stars {
+  position: absolute;
+  inset: 0 0 45% 0;
+  opacity: var(--stars);
+  transition: opacity 1.2s ease;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 8%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 41% 31%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 14%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 72% 26%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 10%, #fff, transparent),
+    radial-gradient(1px 1px at 93% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 5% 40%, #fff, transparent);
+}
+.sea-waves {
+  position: absolute;
+  inset: 55% 0 0 0;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 22px,
+    var(--text-muted) 22px,
+    var(--text-muted) 23px
+  );
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  animation: sea-drift 14s ease-in-out infinite alternate;
+}
+.sea-lighthouse {
+  position: absolute;
+  right: clamp(8px, 4vw, 64px);
+  bottom: 0;
+  width: clamp(72px, 9vw, 132px);
+  opacity: 0.9;
+}
+.sea-beam {
+  position: absolute;
+  right: 50%;
+  top: 6%;
+  width: 90vw;
+  height: 14%;
+  transform-origin: 100% 50%;
+  background: linear-gradient(to left, var(--beam), transparent 85%);
+  clip-path: polygon(100% 45%, 0 0, 0 100%, 100% 55%);
+  animation: sea-sweep 9s ease-in-out infinite;
+}
+
+@keyframes sea-sweep {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-0.15);
+  }
+}
+@keyframes sea-drift {
+  to {
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-waves,
+  .sea-beam {
+    animation: none;
+  }
 }

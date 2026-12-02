@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/lib/site";
 import { ButtonLink } from "./button";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = siteConfig.nav.filter((item) => item.href !== "/");
 
@@ -98,6 +99,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <div className="hidden lg:block">
             <ButtonLink href={siteConfig.cta.href} className="min-h-11">
               {siteConfig.cta.label}

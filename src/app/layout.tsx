@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { ConsentBanner } from "@/components/consent-banner";
+import { SeaBackdrop } from "@/components/sea-backdrop";
 import { OrganizationJsonLd } from "@/components/json-ld";
 import { MotionProvider } from "@/components/motion-provider";
 import { consentDefaultsScript } from "@/lib/analytics";
 import { MOTION_STORAGE_KEY } from "@/lib/motion";
 import { siteConfig } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     : undefined,
 };
 
-export const viewport: Viewport = { themeColor: "#0b0d12" };
+export const viewport: Viewport = { themeColor: "#0a1424" };
 
 export default function RootLayout({
   children,
@@ -55,6 +57,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionInit }} />
         {siteConfig.gtmId ? (
           <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />
@@ -67,6 +70,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SeaBackdrop />
         <OrganizationJsonLd />
         <MotionProvider>{children}</MotionProvider>
         <ConsentBanner enabled={Boolean(siteConfig.gtmId)} />
