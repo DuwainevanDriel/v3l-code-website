@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { CookieSettings } from "./cookie-settings";
+import { Reveal } from "./reveal";
 import { MotionToggle } from "./motion-toggle";
 
 export function Footer() {
   return (
     <footer>
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-16 text-sm sm:px-8 lg:grid-cols-[2fr_1fr_1fr] lg:px-12">
-        <div>
+      <Reveal className="mx-auto grid max-w-[1200px] gap-10 px-4 py-16 text-sm sm:px-8 lg:grid-cols-[2fr_1fr_1fr] lg:px-12">
+        <div data-reveal>
           <p className="font-display text-xl font-bold">{siteConfig.name}</p>
           <p className="text-muted mt-3 max-w-xs">
             Software, sites and apps that ship, hosted and looked after.
@@ -27,7 +28,7 @@ export function Footer() {
             </a>
           ) : null}
         </div>
-        <nav aria-label="Footer">
+        <nav data-reveal aria-label="Footer">
           <p className="text-eyebrow">Explore</p>
           <ul className="mt-3">
             {siteConfig.nav.map((item) => (
@@ -42,7 +43,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div data-reveal>
           <p className="text-eyebrow">Legal</p>
           <ul className="mt-3">
             <li>
@@ -63,7 +64,7 @@ export function Footer() {
             </li>
           </ul>
         </div>
-      </div>
+      </Reveal>
       <div className="text-muted mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>&copy; {siteConfig.name}. All rights reserved.</p>
         <div className="flex flex-wrap gap-x-6">
