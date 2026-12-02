@@ -177,7 +177,7 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Lighthouse backdrop shared by every page: sky, sea, night stars and a small sweeping lighthouse. */
+/* Lighthouse backdrop shared by every page: sky, sea and night stars. */
 .sea-backdrop {
   position: fixed;
   inset: 0;
@@ -206,58 +206,4 @@ html.lenis body {
     radial-gradient(1px 1px at 86% 10%, #fff, transparent),
     radial-gradient(1px 1px at 93% 34%, #fff, transparent),
     radial-gradient(1px 1px at 5% 40%, #fff, transparent);
-}
-.sea-waves {
-  position: absolute;
-  inset: 55% 0 0 0;
-  opacity: 0.35;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 22px,
-    var(--text-muted) 22px,
-    var(--text-muted) 23px
-  );
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
-  animation: sea-drift 14s ease-in-out infinite alternate;
-}
-.sea-lighthouse {
-  position: absolute;
-  right: clamp(8px, 4vw, 64px);
-  bottom: 0;
-  width: clamp(72px, 9vw, 132px);
-  opacity: 0.9;
-}
-.sea-beam {
-  position: absolute;
-  right: 50%;
-  top: 6%;
-  width: 90vw;
-  height: 14%;
-  transform-origin: 100% 50%;
-  background: linear-gradient(to left, var(--beam), transparent 85%);
-  clip-path: polygon(100% 45%, 0 0, 0 100%, 100% 55%);
-  animation: sea-sweep 9s ease-in-out infinite;
-}
-
-@keyframes sea-sweep {
-  0%,
-  100% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(-0.15);
-  }
-}
-@keyframes sea-drift {
-  to {
-    transform: translateY(10px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sea-waves,
-  .sea-beam {
-    animation: none;
-  }
 }
