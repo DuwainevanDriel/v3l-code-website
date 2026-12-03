@@ -22,11 +22,11 @@ export function Reveal({
     () =>
       whenMotionAllowed(() => {
         gsap.from("[data-reveal]", {
-          y: 32,
+          y: 20,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.7,
           ease: "power3.out",
-          stagger: 0.08,
+          stagger: 0.07,
           scrollTrigger: {
             trigger: root.current,
             start: "top 85%",

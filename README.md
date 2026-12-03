@@ -31,7 +31,7 @@ npm run build
 
 ## 3D hero
 
-The home hero shows a lazy-loaded three.js scene (`src/components/home/hero-stage.tsx`) behind a static SVG poster (`hero-poster.tsx`). `hero-scene.tsx` decides whether to load it using `src/lib/hero-3d.ts`. See `docs/adr/0001-three-r3f-hero.md`.
+The home hero shows a lazy-loaded three.js lighthouse scene (`src/components/home/lighthouse-stage.tsx`, builders in `src/components/home/lighthouse/`) behind a static SVG poster (`hero-poster.tsx`). `hero-scene.tsx` decides whether to load it using `src/lib/hero-3d.ts`. Day or night comes from `src/lib/theme.ts` (saved choice, else local time; toggle in the header). See `docs/adr/0002-lighthouse-theme.md`.
 
 ## Structure
 

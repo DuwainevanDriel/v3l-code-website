@@ -19,7 +19,7 @@ export function PricingTeaser() {
                 data-reveal
                 className={`rounded-lg border p-6 ${
                   featured
-                    ? "border-accent-2 bg-surface-2 shadow-[0_0_0_1px_var(--border),0_10px_40px_-10px_#7c5cff55] md:-translate-y-3"
+                    ? "border-accent-2 bg-surface-2 shadow-[0_0_0_1px_var(--border),0_10px_40px_-10px_var(--glow-1)] md:-translate-y-3"
                     : "border-border bg-surface"
                 }`}
               >

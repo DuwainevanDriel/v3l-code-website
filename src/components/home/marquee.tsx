@@ -43,7 +43,7 @@ export function Marquee() {
   return (
     <section
       aria-label="Technologies we work with"
-      className="marquee border-border overflow-hidden border-y py-8"
+      className="marquee overflow-hidden py-8"
     >
       <div className="marquee-track flex">
         {Array.from({ length: COPIES }, (_, i) => (

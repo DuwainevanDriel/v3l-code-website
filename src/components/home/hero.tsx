@@ -19,13 +19,15 @@ export function Hero() {
     () =>
       whenMotionAllowed(() => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from("[data-line]", { yPercent: 100, duration: 0.9, stagger: 0.08 })
-          .from(
-            "[data-hero-fade]",
-            { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 },
-            "-=0.4",
-          )
-          .from("[data-glow]", { scale: 1.2, opacity: 0, duration: 1.2 }, 0);
+        tl.from("[data-line]", {
+          yPercent: 100,
+          duration: 0.9,
+          stagger: 0.08,
+        }).from(
+          "[data-hero-fade]",
+          { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 },
+          "-=0.4",
+        );
       }),
     { scope: root },
   );
@@ -35,13 +37,8 @@ export function Hero() {
       ref={root}
       className="relative overflow-x-clip px-4 pt-16 pb-20 sm:px-8 lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center lg:px-12 lg:py-12"
     >
-      <div
-        data-glow
-        aria-hidden="true"
-        className="hero-glow pointer-events-none absolute inset-0"
-      />
       <div className="mx-auto w-full max-w-360 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="relative z-10 lg:pointer-events-none lg:col-span-5 lg:*:pointer-events-auto">
+        <div className="border-border bg-bg/60 relative z-10 mb-0 rounded-lg border p-6 backdrop-blur-md lg:pointer-events-none lg:col-span-5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none lg:*:pointer-events-auto">
           <p className="text-eyebrow">
             Software · Web · Apps · Hosting · Domains
           </p>
@@ -75,8 +72,13 @@ export function Hero() {
             </ButtonLink>
           </div>
         </div>
-        <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:left-[18%]">
+        <div className="lg:absolute lg:inset-0">
           <HeroScene />
+          {/* Keeps the headline readable over the brighter parts of the sea and sky. */}
+          <div
+            aria-hidden
+            className="from-bg/85 via-bg/45 pointer-events-none absolute inset-y-0 left-0 hidden w-3/5 bg-linear-to-r to-transparent lg:block"
+          />
         </div>
       </div>
     </section>

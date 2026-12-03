@@ -11,7 +11,7 @@ import {
 } from "@/lib/hero-3d";
 import { motionPaused } from "@/lib/motion";
 
-const HeroStage = dynamic(() => import("@/components/home/hero-stage"), {
+const HeroStage = dynamic(() => import("@/components/home/lighthouse-stage"), {
   ssr: false,
 });
 
@@ -111,7 +111,7 @@ export function HeroScene() {
     <div
       ref={box}
       data-hero-scene={tier}
-      className="relative mx-auto mt-12 aspect-4/5 max-h-[60svh] w-full sm:aspect-16/10 sm:max-h-none lg:mt-0 lg:aspect-auto lg:h-full lg:max-h-none"
+      className="relative mt-12 aspect-4/5 max-h-[60svh] w-full overflow-hidden rounded-lg sm:aspect-16/10 sm:max-h-none lg:mt-0 lg:aspect-auto lg:h-full lg:max-h-none lg:rounded-none"
     >
       <noscript>
         <style>{"[data-hero-poster]{opacity:1!important}"}</style>
