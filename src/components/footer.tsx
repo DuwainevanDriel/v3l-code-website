@@ -6,7 +6,7 @@ import { MotionToggle } from "./motion-toggle";
 
 export function Footer() {
   return (
-    <footer>
+    <footer className="border-t border-muted">
       <Reveal className="site-container grid gap-10 py-16 text-sm lg:grid-cols-[2fr_1fr_1fr]">
         <div data-reveal>
           <p className="font-display text-xl font-bold">{siteConfig.name}</p>

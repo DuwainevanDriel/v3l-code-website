@@ -44,7 +44,7 @@ export function Hero() {
           </p>
           <h1 className="text-display mt-6 max-w-5xl lg:text-[clamp(3rem,0.5rem+4.6vw,6rem)]">
             {headline.map((line) => (
-              <span key={line} className="block overflow-hidden pb-[0.08em]">
+              <span key={line} className="block pb-[0.08em]">
                 <span data-line className="block">
                   {line}
                 </span>
