@@ -218,10 +218,10 @@ html.lenis body {
   max-width: 1280px;
   margin-inline: auto;
   padding-inline: 1rem;
-  @variant sm {
+  @media (min-width: 40rem) {
     padding-inline: 2rem;
   }
-  @variant lg {
+  @media (min-width: 64rem) {
     padding-inline: 3rem;
   }
 }
