@@ -37,7 +37,7 @@ export function ConsentBanner({ enabled }: { enabled: boolean }) {
       aria-label="Cookie consent"
       className="border-border bg-surface fixed inset-x-0 bottom-0 z-40 border-t p-4 sm:p-6"
     >
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-2xl text-sm">
           We use cookies for analytics and to measure our advertising. You can
           decline and the site works the same. See our{" "}

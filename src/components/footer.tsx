@@ -7,7 +7,7 @@ import { MotionToggle } from "./motion-toggle";
 export function Footer() {
   return (
     <footer>
-      <Reveal className="mx-auto grid max-w-[1200px] gap-10 px-4 py-16 text-sm sm:px-8 lg:grid-cols-[2fr_1fr_1fr] lg:px-12">
+      <Reveal className="container grid gap-10 py-16 text-sm lg:grid-cols-[2fr_1fr_1fr]">
         <div data-reveal>
           <p className="font-display text-xl font-bold">{siteConfig.name}</p>
           <p className="text-muted mt-3 max-w-xs">
@@ -65,7 +65,7 @@ export function Footer() {
           </ul>
         </div>
       </Reveal>
-      <div className="text-muted mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <div className="text-muted container flex flex-col gap-2 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {siteConfig.name}. All rights reserved.</p>
         <div className="flex flex-wrap gap-x-6">
           {siteConfig.gtmId ? <CookieSettings /> : null}

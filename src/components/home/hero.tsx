@@ -35,9 +35,9 @@ export function Hero() {
   return (
     <section
       ref={root}
-      className="relative overflow-x-clip px-4 pt-16 pb-20 sm:px-8 lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center lg:px-12 lg:py-12"
+      className="relative overflow-x-clip lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center"
     >
-      <div className="mx-auto w-full max-w-360 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
+      <div className="container pt-16 pb-20 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-12">
         <div className="border-border bg-bg/60 relative z-10 mb-0 rounded-lg border p-6 backdrop-blur-md lg:pointer-events-none lg:col-span-5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none lg:*:pointer-events-auto">
           <p className="text-eyebrow">
             Software · Web · Apps · Hosting · Domains

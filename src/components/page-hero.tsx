@@ -18,7 +18,7 @@ export function PageHero({
         aria-hidden="true"
         className="hero-glow pointer-events-none absolute inset-0"
       />
-      <Reveal className="relative mx-auto max-w-[1200px] px-4 pt-16 pb-12 sm:px-8 md:pt-24 lg:px-12">
+      <Reveal className="relative container pt-16 pb-12 md:pt-24">
         <p data-reveal className="text-eyebrow">
           {eyebrow}
         </p>

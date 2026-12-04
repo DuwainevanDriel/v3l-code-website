@@ -75,7 +75,7 @@ export function Header() {
         hidden && !open ? "-translate-y-full" : ""
       } ${scrolled || open ? "bg-bg/80 backdrop-blur-md" : ""}`}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-8 lg:px-12">
+      <div className="container flex h-16 items-center justify-between">
         <Link
           href="/"
           className="font-display text-xl font-bold tracking-tight"
