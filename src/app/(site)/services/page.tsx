@@ -24,7 +24,7 @@ export default function ServicesPage() {
         title="Build, launch and run it all in one place."
         intro="From the first domain name to the app in your users' pockets, one team handles design, development and hosting."
       />
-      <section className="mx-auto max-w-[1200px] px-4 pb-16 sm:px-8 md:pb-24 lg:px-12">
+      <section className="site-container pb-16 md:pb-24">
         <Reveal>
           <ul className="grid gap-4 md:grid-cols-2">
             {services.map((s) => (

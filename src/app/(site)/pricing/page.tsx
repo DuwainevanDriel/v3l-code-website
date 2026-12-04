@@ -23,7 +23,7 @@ export default function PricingPage() {
         title="Simple, honest pricing."
         intro="Clear starting points, fixed-scope quotes and no surprise invoices."
       />
-      <section className="mx-auto max-w-[1200px] px-4 pb-16 sm:px-8 md:pb-24 lg:px-12">
+      <section className="site-container pb-16 md:pb-24">
         <Reveal>
           <ul className="grid gap-4 md:grid-cols-3">
             {plans.map((p) => (
@@ -67,9 +67,9 @@ export default function PricingPage() {
           </ul>
         </Reveal>
       </section>
-      <section className="mx-auto max-w-[800px] px-4 pb-16 sm:px-8 md:pb-24">
+      <section className="site-container pb-16 md:pb-24">
         <h2 className="text-h2">Pricing questions</h2>
-        <dl className="mt-8 space-y-6">
+        <dl className="mt-8 max-w-[800px] space-y-6">
           {faqs.map((f) => (
             <div key={f.q}>
               <dt className="text-h3">{f.q}</dt>
