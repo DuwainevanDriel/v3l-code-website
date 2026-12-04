@@ -8,7 +8,7 @@ export default function LandingLayout({
 }) {
   return (
     <>
-      <header className="container flex items-center py-4">
+      <header className="site-container flex items-center py-4">
         <Link
           href="/"
           className="font-display inline-flex min-h-11 items-center text-xl font-bold"

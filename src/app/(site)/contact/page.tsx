@@ -21,7 +21,7 @@ export default function ContactPage() {
         title="Tell us what you're building."
         intro="Send a short note and we will reply with next steps and a free quote."
       />
-      <section className="container grid gap-12 pb-24 md:grid-cols-[3fr_2fr]">
+      <section className="site-container grid gap-12 pb-24 md:grid-cols-[3fr_2fr]">
         <ContactForm />
         <aside className="text-muted space-y-3">
           <p>

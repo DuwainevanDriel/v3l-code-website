@@ -35,7 +35,7 @@ export default function AboutPage() {
         title="A small team that builds and runs your software."
         intro="V3L Code designs and builds websites, apps and custom software, then hosts and looks after them, so you deal with one team from idea to launch and beyond."
       />
-      <section className="container py-12 md:py-16">
+      <section className="site-container py-12 md:py-16">
         <Reveal>
           <h2 data-reveal className="text-h2">
             How we work

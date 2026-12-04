@@ -32,7 +32,7 @@ export default async function LandingPage({ params }: Props) {
         aria-hidden="true"
         className="hero-glow pointer-events-none absolute inset-0"
       />
-      <div className="relative container grid gap-12 pt-8 pb-24 md:grid-cols-2 md:pt-16">
+      <div className="site-container relative grid gap-12 pt-8 pb-24 md:grid-cols-2 md:pt-16">
         <div>
           <h1 className="text-display">{found.headline}</h1>
           <p className="text-muted mt-6 text-lg">{found.intro}</p>

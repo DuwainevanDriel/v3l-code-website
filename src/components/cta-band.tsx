@@ -8,7 +8,7 @@ export function CtaBand({
   title?: string;
 }) {
   return (
-    <section className="container pb-16 md:pb-24 lg:pb-32">
+    <section className="site-container pb-16 md:pb-24 lg:pb-32">
       <Reveal>
         <div
           data-reveal

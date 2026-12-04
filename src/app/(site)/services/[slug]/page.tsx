@@ -41,7 +41,7 @@ export default async function ServicePage({ params }: Props) {
         title={service.headline}
         intro={service.intro}
       />
-      <section className="container grid gap-12 py-12 md:grid-cols-2 md:py-16">
+      <section className="site-container grid gap-12 py-12 md:grid-cols-2 md:py-16">
         <Reveal>
           <div data-reveal>
             <h2 className="text-h2">What you get</h2>
@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </Reveal>
       </section>
-      <nav aria-label="Other services" className="container pb-16">
+      <nav aria-label="Other services" className="site-container pb-16">
         <ul className="flex flex-wrap gap-3">
           {services
             .filter((s) => s.slug !== slug)

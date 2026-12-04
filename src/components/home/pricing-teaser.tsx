@@ -4,7 +4,7 @@ import { plans } from "@/lib/pricing";
 
 export function PricingTeaser() {
   return (
-    <section className="container py-16 md:py-24 lg:py-32">
+    <section className="site-container py-16 md:py-24 lg:py-32">
       <Reveal>
         <div data-reveal>
           <p className="text-eyebrow">Pricing</p>
