@@ -212,3 +212,16 @@ html.lenis body {
     radial-gradient(1px 1px at 93% 34%, #fff, transparent),
     radial-gradient(1px 1px at 5% 40%, #fff, transparent);
 }
+
+@utility site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 64rem) {
+    padding-inline: 3rem;
+  }
+}

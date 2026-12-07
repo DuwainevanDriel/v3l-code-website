@@ -15,7 +15,7 @@ export function ServicesGrid() {
   };
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 md:py-24 lg:px-12 lg:py-32">
+    <section className="site-container py-16 md:py-24 lg:py-32">
       <Reveal>
         <div data-reveal>
           <p className="text-eyebrow">What we do</p>

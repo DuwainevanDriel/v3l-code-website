@@ -63,7 +63,7 @@ export function Process() {
 
   return (
     <section ref={root} className="bg-surface">
-      <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 md:py-24 lg:px-12 lg:py-32">
+      <div className="site-container py-16 md:py-24 lg:py-32">
         <p className="text-eyebrow">How we work</p>
         <h2 className="text-h2 mt-3 max-w-2xl">
           From first call to live, in four steps.
