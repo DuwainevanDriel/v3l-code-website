@@ -7,7 +7,10 @@ export type Plan = {
   featured?: boolean;
 };
 
-/** Prices are placeholders until the owner confirms real figures. */
+/**
+ * Web, app and hosting prices are placeholders until the owner confirms real
+ * figures. AI prices are indicative South African market starting points in ZAR.
+ */
 export const plans: readonly Plan[] = [
   {
     name: "Starter site",
@@ -44,12 +47,51 @@ export const plans: readonly Plan[] = [
       "Security updates",
     ],
   },
+  {
+    name: "AI Starter",
+    price: "R9,500",
+    note: "Automate one or two painful processes.",
+    features: [
+      "Process audit and quick-win report",
+      "Up to 2 automated workflows",
+      "Connected to your existing tools",
+      "Staff walkthrough",
+    ],
+  },
+  {
+    name: "AI Business",
+    price: "R35,000",
+    note: "A custom AI assistant or automation suite.",
+    features: [
+      "Custom chatbot or internal assistant",
+      "Trained on your documents and data",
+      "Website, WhatsApp or CRM integration",
+      "Human hand-off and guardrails",
+    ],
+    featured: true,
+  },
+  {
+    name: "AI Partner",
+    price: "R6,500",
+    unit: "/mo",
+    note: "Ongoing AI automation, monitoring and new builds.",
+    features: [
+      "Monthly automation improvements",
+      "Monitoring and usage reporting",
+      "Priority support",
+      "AI usage costs reviewed monthly",
+    ],
+  },
 ];
 
 export const faqs = [
   {
     q: "How is a project priced?",
     a: "Fixed-scope projects get a fixed quote after a short discovery call. Hosting is billed monthly.",
+  },
+  {
+    q: "What currency are AI prices in?",
+    a: "South African rand (ZAR), excluding VAT. They are starting points: your quote depends on scope, integrations and data. Third-party AI usage fees are billed at cost.",
   },
   {
     q: "Can I pay in stages?",
