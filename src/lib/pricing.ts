@@ -2,6 +2,8 @@ export type Plan = {
   name: string;
   price: string;
   unit?: string;
+  /** Tax qualifier rendered beside the price, e.g. "excl. VAT". */
+  taxNote?: string;
   note: string;
   features: readonly string[];
   featured?: boolean;
@@ -50,6 +52,7 @@ export const plans: readonly Plan[] = [
   {
     name: "AI Starter",
     price: "R9,500",
+    taxNote: "excl. VAT",
     note: "Automate one or two painful processes.",
     features: [
       "Process audit and quick-win report",
@@ -61,6 +64,7 @@ export const plans: readonly Plan[] = [
   {
     name: "AI Business",
     price: "R35,000",
+    taxNote: "excl. VAT",
     note: "A custom AI assistant or automation suite.",
     features: [
       "Custom chatbot or internal assistant",
@@ -74,6 +78,7 @@ export const plans: readonly Plan[] = [
     name: "AI Partner",
     price: "R6,500",
     unit: "/mo",
+    taxNote: "excl. VAT",
     note: "Ongoing AI automation, monitoring and new builds.",
     features: [
       "Monthly automation improvements",

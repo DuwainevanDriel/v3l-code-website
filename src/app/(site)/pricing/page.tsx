@@ -43,6 +43,9 @@ export default function PricingPage() {
                   {p.unit ? (
                     <span className="text-muted text-sm">{p.unit}</span>
                   ) : null}
+                  {p.taxNote ? (
+                    <span className="text-muted ml-2 text-sm">{p.taxNote}</span>
+                  ) : null}
                 </p>
                 <p className="text-muted mt-2">{p.note}</p>
                 <ul className="mt-6 flex-1 space-y-2">
