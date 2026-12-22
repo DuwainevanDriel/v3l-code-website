@@ -29,7 +29,12 @@ export function PricingTeaser() {
                   {p.price}
                   {p.unit}
                   {p.taxNote ? (
-                    <span className="text-muted ml-2 text-sm">{p.taxNote}</span>
+                    <>
+                      {" "}
+                      <span className="text-muted ml-2 text-sm">
+                        {p.taxNote}
+                      </span>
+                    </>
                   ) : null}
                 </p>
                 <p className="text-muted mt-2">{p.note}</p>
