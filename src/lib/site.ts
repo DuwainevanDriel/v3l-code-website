@@ -101,6 +101,48 @@ export const services: readonly Service[] = [
     ],
   },
   {
+    slug: "ai-automation",
+    title: "AI automation",
+    blurb: "Automate repetitive work across your company with AI.",
+    headline: "Automate the busywork with AI.",
+    intro:
+      "We find the slow, manual processes in your business and automate them with AI workflows, connected to the tools you already use.",
+    deliverables: [
+      "Process audit and automation roadmap",
+      "Email, quote, invoice and document automation",
+      "AI-assisted lead capture and customer follow-up",
+      "Integrations with your CRM, accounting and messaging tools",
+      "Monitoring, human approval steps and POPIA-aware data handling",
+    ],
+    steps: [
+      { title: "Audit", text: "We map where your time and money leak." },
+      { title: "Design", text: "You approve the workflows before we build." },
+      { title: "Automate", text: "We build, test and connect each workflow." },
+      { title: "Improve", text: "We measure results and tune over time." },
+    ],
+  },
+  {
+    slug: "ai-solutions",
+    title: "AI solutions",
+    blurb: "Custom AI assistants, chatbots and tools built for your company.",
+    headline: "AI built around your company.",
+    intro:
+      "Custom AI assistants, chatbots and internal tools trained on your own knowledge, to help your team and customers get answers fast.",
+    deliverables: [
+      "Customer support and sales chatbots (web and WhatsApp)",
+      "Internal assistants that search your documents and data",
+      "AI features added to your existing website or app",
+      "Staff training and a handover guide",
+      "Ongoing support, usage reporting and cost control",
+    ],
+    steps: [
+      { title: "Scope", text: "Pick the use case with the clearest payoff." },
+      { title: "Prototype", text: "A working demo on your real content." },
+      { title: "Build", text: "Production build with testing and guardrails." },
+      { title: "Support", text: "Monitoring, tuning and package upgrades." },
+    ],
+  },
+  {
     slug: "hosting",
     title: "Hosting",
     blurb: "Managed, monitored and backed up, so you can stop worrying.",
