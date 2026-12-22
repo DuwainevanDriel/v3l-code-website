@@ -2,11 +2,11 @@ export const siteConfig = {
   name: "V3L Code",
   description:
     "V3L Code builds software, websites and apps, and provides hosting and domains, for ambitious businesses.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://v3lcode.com").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://v3l-code.co.za").replace(
     /\/$/,
     "",
   ),
-  email: "hello@v3lcode.com",
+  email: "dllvandriel@gmail.com",
   /** Optional, E.164 (e.g. +27211234567). Enables click-to-call links. */
   phone: process.env.NEXT_PUBLIC_PHONE,
   /** Optional Google Tag Manager container id (GTM-XXXXXXX). */

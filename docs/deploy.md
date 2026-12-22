@@ -17,21 +17,21 @@ Status: DRAFT. Vercel project, domain and DNS are not yet set up (see VLC-10).
 
 ## Environment variables
 
-| Name                                                      | Scope                                                            | Notes                           |
-| --------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                    | Prod: canonical URL. Preview: leave unset or use the preview URL | Used for canonical, sitemap, OG |
-| `EMAIL_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Prod + Preview                                                   | Contact form provider (TBC)     |
+| Name                                                                                                    | Scope                                                            | Notes                                                 |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                                                                  | Prod: canonical URL. Preview: leave unset or use the preview URL | Used for canonical, sitemap, OG                       |
+| `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL` (optional: `SMTP_HOST`, `SMTP_PORT`, `CONTACT_FROM_EMAIL`) | Prod + Preview                                                   | Contact form via nodemailer SMTP (Gmail App Password) |
 
 Preview deployments should be `noindex` (Vercel adds `X-Robots-Tag: noindex` on `*.vercel.app` previews automatically).
 
 ## Domain, DNS, SSL (production change: needs board approval)
 
-1. Confirm domain name with owner (code default is `v3lcode.com`).
-2. Vercel > Project > Domains: add apex `v3lcode.com` (primary) and `www.v3lcode.com` set to redirect (308) to apex.
+1. Confirm domain name with owner (code default is `v3l-code.co.za`).
+2. Vercel > Project > Domains: add apex `v3l-code.co.za` (primary) and `www.v3l-code.co.za` set to redirect (308) to apex.
 3. DNS at the registrar/DNS provider: apex `A 76.76.21.21`, `www` `CNAME cname.vercel-dns.com` (use the values Vercel displays if they differ). Keep any MX/TXT mail records untouched.
 4. SSL is issued automatically by Vercel after DNS resolves. Verify:
-   - `curl -sI https://v3lcode.com` returns 200 with valid cert
-   - `curl -sI http://v3lcode.com` and `https://www.v3lcode.com` return 308 to `https://v3lcode.com`
+   - `curl -sI https://v3l-code.co.za` returns 200 with valid cert
+   - `curl -sI http://v3l-code.co.za` and `https://www.v3l-code.co.za` return 308 to `https://v3l-code.co.za`
 5. Set `SITE_URL` repo variable to the production URL to enable uptime checks.
 
 ## Promoting to production
