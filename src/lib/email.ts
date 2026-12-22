@@ -1,3 +1,5 @@
+import nodemailer from "nodemailer";
+
 export type EmailMessage = {
   to: string;
   from: string;
@@ -10,24 +12,29 @@ export interface EmailProvider {
   send(message: EmailMessage): Promise<void>;
 }
 
-export function resendProvider(apiKey: string): EmailProvider {
+export type SmtpSettings = {
+  host: string;
+  port: number;
+  user: string;
+  pass: string;
+};
+
+export function smtpProvider(settings: SmtpSettings): EmailProvider {
+  const transporter = nodemailer.createTransport({
+    host: settings.host,
+    port: settings.port,
+    secure: settings.port === 465,
+    auth: { user: settings.user, pass: settings.pass },
+  });
   return {
     async send(message) {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: message.from,
-          to: [message.to],
-          reply_to: message.replyTo,
-          subject: message.subject,
-          text: message.text,
-        }),
+      await transporter.sendMail({
+        from: message.from,
+        to: message.to,
+        replyTo: message.replyTo,
+        subject: message.subject,
+        text: message.text,
       });
-      if (!res.ok) throw new Error(`Email provider responded ${res.status}`);
     },
   };
 }
@@ -41,11 +48,17 @@ export type EmailConfig = {
 export function emailConfigFromEnv(
   env: Record<string, string | undefined>,
 ): EmailConfig | null {
-  const { EMAIL_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = env;
-  if (!EMAIL_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) return null;
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = env;
+  const to = env.CONTACT_TO_EMAIL;
+  if (!SMTP_USER || !SMTP_PASS || !to) return null;
   return {
-    provider: resendProvider(EMAIL_API_KEY),
-    to: CONTACT_TO_EMAIL,
-    from: CONTACT_FROM_EMAIL,
+    provider: smtpProvider({
+      host: SMTP_HOST || "smtp.gmail.com",
+      port: Number(SMTP_PORT) || 465,
+      user: SMTP_USER,
+      pass: SMTP_PASS,
+    }),
+    to,
+    from: env.CONTACT_FROM_EMAIL || SMTP_USER,
   };
 }

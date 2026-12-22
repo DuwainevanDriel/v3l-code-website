@@ -12,7 +12,7 @@ Status: for CTO sign-off · Scope: home Hero only · Implementation: VLC-20 (par
 
 ## 1. User and goal
 
-- **User:** a business owner / founder landing on v3lcode.com who wants software, a site or an app built and hosted.
+- **User:** a business owner / founder landing on v3l-code.co.za who wants software, a site or an app built and hosted.
 - **Goal:** understand in under 10 seconds that V3L turns code into a finished, hosted product, then click **Start a project**.
 - **Success:** hero story is understood without reading; CTA visible without scrolling at every breakpoint; LCP and CLS unaffected by the 3D layer; page works with the animation entirely absent.
 

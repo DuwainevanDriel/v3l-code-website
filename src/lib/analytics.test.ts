@@ -49,7 +49,7 @@ describe("analytics", () => {
 
   it("classifies contact links", () => {
     expect(linkEvent("tel:+27210000000")?.event).toBe("click_to_call");
-    expect(linkEvent("mailto:hi@v3lcode.com")?.event).toBe("click_email");
+    expect(linkEvent("mailto:dllvandriel@gmail.com")?.event).toBe("click_email");
     expect(linkEvent("/contact")).toBeNull();
   });
 });
